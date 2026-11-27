@@ -1,3 +1,4 @@
+
 # ==============================================================================
 # PROVA PRATICA DE QTS (4 BIMESTRE): DESENVOLVIMENTO GUIADO POR TESTES (TDD)
 #
@@ -9,4 +10,42 @@
 #          teto maximo de 60.0 reais (Fase Novo Red), implemente a regra
 #          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
 # ==============================================================================
+
+from app.biblioteca.emprestimo import calcular_taxa_devolucao
+
+def test_devolucao_em_dia():
+    resultado = calcular_taxa_devolucao(0)
+
+    assert resultado == 0.0
+
+def test_atraso_negativo():
+    resultado = calcular_taxa_devolucao(-1)
+
+    assert resultado == 0.0
+
+def test_atraso_leve():
+    resultado = calcular_taxa_devolucao(1)
+
+    assert resultado == 1.5
+
+def test_atraso_leve_4_dias():
+    resultado = calcular_taxa_devolucao(4)
+
+    assert resultado == 6.0    
+
+def test_atraso_leve_7_dias():
+    resultado = calcular_taxa_devolucao(7)
+
+    assert resultado == 10.50
+
+def test_atraso_prolongado():
+    resultado = calcular_taxa_devolucao(8)
+
+    assert resultado == 29.0
+
+def test_atraso_prolongado_10_dias():
+    resultado = calcular_taxa_devolucao(10)
+
+    assert resultado == 35.0
+
 
