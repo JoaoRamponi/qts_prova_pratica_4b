@@ -48,4 +48,17 @@ def test_atraso_prolongado_10_dias():
 
     assert resultado == 35.0
 
+def test_atraso_professor():
+    resultado = calcular_taxa_devolucao(6, "professor")
 
+    assert resultado == 5.12
+
+def test_atraso_funcionario():
+    resultado = calcular_taxa_devolucao(5, "funcionario")
+
+    assert resultado == 14.0
+
+def test_teto_maximo():
+    resultado = calcular_taxa_devolucao(25, "aluno")
+
+    assert resultado == 60.0
