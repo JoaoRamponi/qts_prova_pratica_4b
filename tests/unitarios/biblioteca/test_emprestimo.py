@@ -61,4 +61,4 @@ def test_atraso_funcionario():
 def test_teto_maximo():
     resultado = calcular_taxa_devolucao(25, "aluno")
 
-    assert resultado == 80.0
+    assert resultado == 60.0

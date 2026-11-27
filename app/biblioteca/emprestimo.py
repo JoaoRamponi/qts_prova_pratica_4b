@@ -4,6 +4,12 @@ VALOR_DIARIA_GRAVE = 3.00
 TAXA_FIXA_GRAVE = 5.00
 LIMITE_MULTA = 60.0
 
+FATOR_PAGAMENTO_PERFIL = {
+    "aluno": 1.0,
+    "funcionario": 0.80,
+    "professor": 0.50
+}
+
 def calcular_taxa_devolucao(dias_atrasados: int, categoria_usuario: str = "aluno") -> float:
     if dias_atrasados <= 0:
         multa = 0.0
@@ -14,10 +20,6 @@ def calcular_taxa_devolucao(dias_atrasados: int, categoria_usuario: str = "aluno
     else:
         multa = round(dias_atrasados * VALOR_DIARIA_GRAVE + TAXA_FIXA_GRAVE, 2) 
 
-    if categoria_usuario == "professor":
-        multa = multa * 0.50
+    multa = multa * FATOR_PAGAMENTO_PERFIL.get(categoria_usuario, 1.0)
 
-    elif categoria_usuario == "funcionario":
-        multa = multa * 0.80
-
-    return round(multa, 2)
+    return round(min(multa, LIMITE_MULTA), 2)
